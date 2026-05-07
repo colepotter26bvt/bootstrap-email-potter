@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+	<head>
+		<meta
+			name="viewport"
+			charset="UTF-8"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>Email</title>
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+			integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+			crossorigin="anonymous"
+		/>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body class="vh-100 overflow-hidden">
+		<div class="container-fluid h-100 d-flex flex-column px-0">
+			<div class="d-flex w-100 border-bottom gap-1 p-1">
+				<button class="btn btn-primary btn-square">☰</button>
+				<button class="btn btn-primary btn-square">⟳</button>
+				<button
+					type="button"
+					class="btn btn-primary btn-square"
+					data-bs-toggle="modal"
+					data-bs-target="#compose-view"
+				>
+					+
+				</button>
+				<input class="form-control" placeholder="Search" />
+				<button class="btn btn-primary btn-square">⚙</button>
+			</div>
+			<div class="row h-100 mx-0">
+				<div
+					class="col-2 border-end d-none d-md-flex flex-column gap-1 p-1 mailboxes"
+				>
+					<button class="btn btn-secondary w-100 text-start active">
+						Inbox
+					</button>
+					<button class="btn btn-secondary w-100 text-start">
+						Archived
+					</button>
+					<button class="btn btn-secondary w-100 text-start">
+						Spam
+					</button>
+				</div>
+				<div class="col d-flex flex-column h-100 pb-5 px-0">
+					<h4 class="m-1">Inbox</h4>
+					<ul class="list-group list-group-flush overflow-y-auto">
+						<button
+							class="list-group-item list-group-item-action flex-column align-items-start border-bottom active"
+						>
+							<div class="d-flex w-100 justify-content-between">
+								<h5 class="mb-1">How to align text in Krita</h5>
+								<small>2 days ago</small>
+							</div>
+							<p class="mb-1">From: krita-help@krita.org</p>
+							<small style="text-overflow: ellipsis">
+								When editing a Inline Wrapped text, you can also
+								edit the wrapping&hellip;</small
+							>
+						</button>
+						<button
+							class="list-group-item list-group-item-action flex-column align-items-start border-bottom"
+						>
+							<div class="d-flex w-100 justify-content-between">
+								<h5 class="mb-1">
+									The 7 Best-dressed celebs at the Met Gala
+									and more
+								</h5>
+								<small>3 days ago</small>
+							</div>
+							<p class="mb-1">From: email@washingtonpost.com</p>
+							<small style="text-overflow: ellipsis">
+								Good morning. It's Tuesday, May 5, and we want
+								to congratulate our&hellip;</small
+							>
+						</button>
+						<button
+							class="list-group-item list-group-item-action flex-column align-items-start border-bottom"
+						>
+							<div class="d-flex w-100 justify-content-between">
+								<h5 class="mb-1">
+									Your 8 Day Streak is Paused! ⏸️
+								</h5>
+								<small>1 week ago</small>
+							</div>
+							<p class="mb-1">From: hello@chess.com</p>
+							<small style="text-overflow: ellipsis">
+								Unpause Your Streak! Go for your highest streak!
+								Play&hellip;</small
+							>
+						</button>
+					</ul>
+				</div>
+				<div
+					class="col-4 d-none d-lg-block h-100 pb-5 border-start overflow-y-auto"
+				>
+					<div id="email-view">
+						<div
+							class="d-flex w-100 mt-2 justify-content-between align-items-center"
+						>
+							<button
+								type="button"
+								class="btn-close"
+								aria-label="Close"
+							></button>
+							<h5 class="mb-2">krita-help@krita.org</h5>
+							<button
+								type="button"
+								class="btn"
+								data-bs-toggle="modal"
+								data-bs-target="#compose-view"
+								aria-label="Reply"
+							>
+								Reply
+							</button>
+						</div>
+						<h2>How to edit Inline Wrapped text in Krita</h2>
+						<p>
+							When editing a Inline Wrapped text, you can also
+							edit the wrapping area. Two handles will appear on
+							each side of the text, showing the limits at which
+							the text will wrap. By doing mouseleft + drag on
+							these handles, you can increase or decrease the
+							wrapping area. When the text is aligned to one of
+							the handles, moving one of the other will swap the
+							text alignment so it stays aligned to that handle.
+							When the alignment is set to the middle, the text
+							will stay in between the two bars. If you want the
+							text to stay at the same place when editing a
+							centered text and only change the wrapping area
+							width, hold Ctrl while dragging.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div
+			id="compose-view"
+			class="modal fade"
+			data-bs-backdrop="static"
+			data-bs-keyboard="true"
+		>
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h1 class="modal-title">Compose Email</h1>
+						<button
+							type="button"
+							class="btn-close"
+							data-bs-dismiss="modal"
+							aria-label="Close"
+						></button>
+					</div>
+					<div class="modal-body">
+						<div class="form-floating mb-2">
+							<input
+								type="email"
+								class="form-control"
+								id="floatingRecipient"
+								placeholder="name@example.com"
+							/>
+							<label for="floatingRecipient">To</label>
+						</div>
+						<div class="form-floating mb-2">
+							<input
+								type="text"
+								class="form-control"
+								id="floatingSubject"
+								placeholder="Subject"
+							/>
+							<label for="floatingSubject">Subject</label>
+						</div>
+						<div class="form-floating mb-2">
+							<textarea
+								class="form-control"
+								id="floatingBody"
+								placeholder="Body"
+							></textarea>
+							<label for="floatingBody">Body</label>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button class="btn btn-primary">Send</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+			crossorigin="anonymous"
+		></script>
+	</body>
+</html>

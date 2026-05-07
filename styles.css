@@ -1,0 +1,11 @@
+.btn-square {
+	aspect-ratio: 1;
+}
+
+#floatingBody {
+	height: 50vh;
+}
+
+textarea {
+	resize: none;
+}
